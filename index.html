@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedGo - Intelligent Health Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { 
+          font-family: 'Outfit', sans-serif; 
+          background: #f1f7f8;
+          overflow-x: hidden;
+          color: #0f172a;
+        }
+        .medgo-bg {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          z-index: -1;
+          background: radial-gradient(circle at 0% 0%, #e0f2f1 0%, transparent 40%),
+                      radial-gradient(circle at 100% 100%, #e0f7fa 0%, transparent 40%),
+                      radial-gradient(circle at 50% 50%, #ffffff 0%, transparent 100%);
+          opacity: 0.9;
+        }
+        .glass-panel {
+          background: rgba(255, 255, 255, 0.85);
+          backdrop-filter: blur(20px);
+          border: 1px solid rgba(255, 255, 255, 0.7);
+          box-shadow: 0 4px 30px rgba(0, 77, 85, 0.05);
+        }
+        
+        /* Attention-grabbing sync animation */
+        @keyframes pulse-orange-glow {
+          0%, 100% { 
+            transform: scale(1); 
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.1), 0 4px 6px -2px rgba(249, 115, 22, 0.05);
+          }
+          50% { 
+            transform: scale(1.05); 
+            box-shadow: 0 0 25px 10px rgba(249, 115, 22, 0.4);
+          }
+        }
+        .animate-sync-attention {
+          animation: pulse-orange-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Professional Print/PDF Layout Logic */
+        @media print {
+          /* Reset everything */
+          html, body {
+            background: white !important;
+            height: auto;
+            font-size: 12pt;
+          }
+          
+          body * {
+            visibility: hidden;
+          }
+          
+          .no-print {
+            display: none !important;
+          }
+
+          /* Force display of the PDF content area */
+          #referral-print-area, #referral-print-area * {
+            visibility: visible;
+          }
+
+          #referral-print-area {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            display: block !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            background: white !important;
+          }
+
+          @page {
+            margin: 1cm;
+            size: A4 portrait;
+          }
+
+          /* Preserve colors for high-quality clinical report */
+          * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+        }
+
+        #referral-print-area {
+          display: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+  }
+}
+</script>
+</head>
+<body class="selection:bg-cyan-100">
+    <div class="medgo-bg no-print"></div>
+    <div id="root"></div>
+</body>
+</html>

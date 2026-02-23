@@ -1,0 +1,9 @@
+{
+  "name": "MedGo",
+  "description": "A modern, multilingual AI-powered diagnostic platform for accessible healthcare everywhere.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera",
+    "geolocation"
+  ]
+}
